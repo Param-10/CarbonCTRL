@@ -27,8 +27,7 @@ app.use(helmet());
 const defaultAllowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://carbonctrl.us',
-  'https://carbonctrl.netlify.app'
+  'https://frolicking-meringue-bbfc0c.netlify.app'
 ];
 
 const envOrigins = (process.env.FRONTEND_URL || process.env.FRONTEND_URLS || '')

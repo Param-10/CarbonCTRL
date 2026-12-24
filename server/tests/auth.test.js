@@ -253,7 +253,7 @@ describe('auth flows (SQLite)', () => {
       expect(res.status).toBe(400);
     });
 
-    it.each(['https://carbonctrl.us,https://carbonctrl.netlify.app', 'https://carbonctrl.us/, https://carbonctrl.netlify.app'])(
+    it.each(['https://app.example.com,https://preview.example.com', 'https://app.example.com/, https://preview.example.com'])(
       'links to the first origin when FRONTEND_URL lists several (%s)',
       async (origins) => {
         const previous = process.env.FRONTEND_URL;
@@ -262,7 +262,7 @@ describe('auth flows (SQLite)', () => {
           const res = await agent.post('/api/auth/forgot-password').send({ email: 'bob@example.com' });
           expect(res.status).toBe(200);
           const link = JSON.parse(emailRequest.options.body).text.match(/https?:\/\/\S+#token=\S+/)[0];
-          expect(link.startsWith('https://carbonctrl.us/reset-password#token=')).toBe(true);
+          expect(link.startsWith('https://app.example.com/reset-password#token=')).toBe(true);
         } finally {
           if (previous === undefined) delete process.env.FRONTEND_URL;
           else process.env.FRONTEND_URL = previous;
